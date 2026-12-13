@@ -24,13 +24,15 @@ export class CartPage {
     if (!(await row.isVisible())) {
       return null;
     }
-    const quantity = await row.locator('input[name="quantity"]').inputValue();
-    const unitPrice = await row.getByRole("cell").nth(3).textContent();
-    const total = await row.getByRole("cell").nth(4).textContent();
+    const quantity = await row.locator("input").first().inputValue();
+    const cellTexts = await row.getByRole("cell").allTextContents();
+    const prices = cellTexts
+      .map((text) => text.trim())
+      .filter((text) => /^\$[\d,.]+$/.test(text));
     return {
       quantity,
-      unitPrice: unitPrice?.trim() ?? "",
-      total: total?.trim() ?? "",
+      unitPrice: prices[0] ?? "",
+      total: prices[1] ?? "",
     };
   }
 

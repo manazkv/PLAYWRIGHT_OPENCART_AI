@@ -32,9 +32,18 @@ export class RegisterPage {
     this.firstNameInput = page.getByRole("textbox", { name: "* First Name" });
     this.lastNameInput = page.getByRole("textbox", { name: "* Last Name" });
     this.emailInput = page.getByRole("textbox", { name: "* E-Mail" });
-    this.telephoneInput = page.getByRole("textbox", { name: "Telephone" });
-    this.passwordInput = page.getByRole("textbox", { name: "* Password" });
-    this.passwordConfirmationInput = page.getByRole("textbox", { name: "* Confirm" });
+    this.telephoneInput = page.getByRole("textbox", {
+      name: "* Telephone",
+      exact: true,
+    });
+    this.passwordInput = page.getByRole("textbox", {
+      name: "* Password",
+      exact: true,
+    });
+    this.passwordConfirmationInput = page.getByRole("textbox", {
+      name: "* Password Confirm",
+      exact: true,
+    });
     this.privacyPolicyCheckbox = page.getByRole("checkbox").last();
     this.continueButton = page.getByRole("button", { name: "Continue", exact: true });
     this.createdHeading = page.getByRole("heading", { name: "Your Account Has Been Created!" });

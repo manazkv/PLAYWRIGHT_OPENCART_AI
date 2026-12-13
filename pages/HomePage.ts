@@ -16,13 +16,15 @@ export class HomePage {
     this.page = page;
 
     // Initialize locators with accessible roles and page structure
-    this.myAccountButton = page.getByRole("button", { name: "My Account" });
+    this.myAccountButton = page
+      .getByRole("button", { name: "My Account", exact: true })
+      .or(page.getByRole("link", { name: "My Account", exact: true }));
     this.registerLink = page.getByRole("link", { name: "Register", exact: true }).first();
     this.loginLink = page.getByRole("link", { name: "Login", exact: true }).first();
     this.logoutLink = page.getByRole("link", { name: "Logout", exact: true }).first();
     this.searchInput = page.getByRole("textbox", { name: "Search" });
     this.searchButton = page.locator("#search button").first();
-    this.shoppingCartLink = page.getByRole("link", { name: "Shopping Cart", exact: true }).first();
+    this.shoppingCartLink = page.getByRole("link", { name: /Shopping Cart/ }).first();
   }
 
   /** Opens the registration page. */

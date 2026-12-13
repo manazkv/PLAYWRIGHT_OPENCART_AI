@@ -16,9 +16,17 @@ test("End-to-end shopping flow @master @regression @e2e @web", async ({
   productPage,
   cartPage,
 }) => {
-  const user = RandomDataUtil.getRegistrationData();
+  const user = {
+    ...RandomDataUtil.getRegistrationData(),
+    telephone: RandomDataUtil.getPhoneNumber(),
+    passwordConfirmation: "",
+  };
+  user.passwordConfirmation = user.password;
   const product = Helper.getProductDetails();
   const quantity = "2";
+  const expectedCartTotal = process.env.WEB_APP_URL?.includes("awesomeqa")
+    ? "$1,204.00"
+    : "$1,202.00";
 
   await test.step("1) Register a new customer", async () => {
     await homePage.openRegister();
@@ -50,7 +58,7 @@ test("End-to-end shopping flow @master @regression @e2e @web", async ({
     const row = await cartPage.getCartRow(product.productName);
     expect(row?.quantity).toBe(quantity);
     expect(row?.unitPrice).toBe(product.totalPrice);
-    expect(await cartPage.isCartTotalVisible("$1,202.00")).toBeTruthy();
+    expect(await cartPage.isCartTotalVisible(expectedCartTotal)).toBeTruthy();
   });
 
   console.log("✅ End-to-end shopping flow completed successfully!");

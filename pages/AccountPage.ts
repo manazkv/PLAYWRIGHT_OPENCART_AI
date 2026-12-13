@@ -11,7 +11,9 @@ export class AccountPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.locator("#content h1", { hasText: "My Account" });
+    this.heading = page
+      .locator("#content")
+      .getByRole("heading", { name: "My Account", exact: true });
     this.logoutLink = page.getByRole("link", { name: "Logout", exact: true }).first();
     this.logoutHeading = page.getByRole("heading", { name: "Account Logout" });
     this.continueLink = page.getByRole("link", { name: "Continue" });
