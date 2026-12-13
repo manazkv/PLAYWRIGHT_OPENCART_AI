@@ -1,13 +1,13 @@
 /**
  * Test Case: OpenCart end-to-end shopping
  *
- * Tags: @master @regression @end-to-end @web
+ * Tags: @master @regression @e2e @web
  */
 import { test, expect } from "../../fixtures/pageFixtures";
 import { Helper } from "../../utils/helper";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 
-test("End-to-end shopping flow @master @regression @end-to-end @web", async ({
+test("End-to-end shopping flow @master @regression @e2e @web", async ({
   homePage,
   registerPage,
   accountPage,
