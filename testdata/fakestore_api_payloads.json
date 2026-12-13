@@ -1,0 +1,74 @@
+{
+  "productCreate": {
+    "title": "Playwright API Product",
+    "price": 99.99,
+    "description": "Deterministic product payload for API testing",
+    "image": "https://example.com/product.jpg",
+    "category": "electronics"
+  },
+  "productUpdate": {
+    "title": "Updated Playwright API Product",
+    "price": 149.99,
+    "description": "Updated deterministic product payload",
+    "image": "https://example.com/updated-product.jpg",
+    "category": "electronics"
+  },
+  "userCreate": {
+    "email": "playwright.api@example.com",
+    "username": "playwright_api",
+    "password": "ApiTest@123",
+    "name": {
+      "firstname": "Playwright",
+      "lastname": "Tester"
+    },
+    "address": {
+      "city": "Test City",
+      "street": "Test Street",
+      "number": 123,
+      "zipcode": "12345",
+      "geolocation": {
+        "lat": "0",
+        "long": "0"
+      }
+    },
+    "phone": "123-456-7890"
+  },
+  "userUpdate": {
+    "email": "updated.playwright.api@example.com",
+    "username": "playwright_api_updated",
+    "password": "UpdatedApiTest@123",
+    "name": {
+      "firstname": "Updated",
+      "lastname": "Tester"
+    },
+    "address": {
+      "city": "Updated City",
+      "street": "Updated Street",
+      "number": 456,
+      "zipcode": "54321",
+      "geolocation": {
+        "lat": "1",
+        "long": "1"
+      }
+    },
+    "phone": "987-654-3210"
+  },
+  "cartCreate": {
+    "date": "2020-10-10",
+    "products": [
+      {
+        "productId": 1,
+        "quantity": 2
+      }
+    ]
+  },
+  "cartUpdate": {
+    "date": "2020-10-10",
+    "products": [
+      {
+        "productId": 1,
+        "quantity": 5
+      }
+    ]
+  }
+}
