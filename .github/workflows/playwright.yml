@@ -13,7 +13,6 @@ on:
         description: "Select test suite"
         type: choice
         options:
-          - test:master
           - test:sanity
           - test:regression
           - test:e2e
@@ -65,10 +64,10 @@ jobs:
           $suite = "${{ github.event.inputs.test_suite || 'test:e2e' }}"
           $browser = "${{ github.event.inputs.browser || 'chromium' }}"
           $mode = "${{ github.event.inputs.mode || 'headless' }}"
-          $tag = $suite -replace 'test:', ''
-          $browserFlag = "--project=$browser"
-          $modeFlag = if ($mode -eq 'headed') { '--headed' } else { '' }
-          npx playwright test --grep "@$tag" $browserFlag $modeFlag --output=test-results
+          $playwrightArgs = @("--project=$browser")
+          if ($mode -eq 'headed') { $playwrightArgs += '--headed' }
+          $playwrightArgs += '--output=test-results'
+          npm run $suite -- @playwrightArgs
         env:
           CI: "1"
 
@@ -94,4 +93,12 @@ jobs:
         with:
           name: allure-results
           path: allure-results/
+          retention-days: 30
+
+      - name: 🧪 Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
           retention-days: 30

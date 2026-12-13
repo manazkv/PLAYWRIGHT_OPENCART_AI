@@ -14,7 +14,7 @@ type CustomerRow = {
 };
 
 test.describe("OpenCart UI + Admin + MySQL", () => {
-  test("Registered customer is consistent across frontend, admin, and database @master @end-to-end @db @web", async ({
+  test("Registered customer is consistent across frontend, admin, and database @master @end-to-end @db", async ({
     homePage,
     registerPage,
     adminLoginPage,
@@ -30,15 +30,13 @@ test.describe("OpenCart UI + Admin + MySQL", () => {
     };
     user.passwordConfirmation = user.password;
 
-    const adminUrl =
-      process.env.ADMIN_APP_URL ??
-      "http://localhost/opencart/upload/admin/index.php";
+    const adminUrl = process.env.ADMIN_APP_URL;
     const adminUsername = process.env.ADMIN_USERNAME;
     const adminPassword = process.env.ADMIN_PASSWORD;
 
-    if (!adminUsername || !adminPassword) {
+    if (!adminUrl || !adminUsername || !adminPassword) {
       throw new Error(
-        "ADMIN_USERNAME and ADMIN_PASSWORD must be configured in .env",
+        "ADMIN_APP_URL, ADMIN_USERNAME, and ADMIN_PASSWORD must be configured in .env",
       );
     }
 

@@ -1,14 +1,13 @@
 /**
  * Test Case: OpenCart end-to-end shopping
  *
- * Tags: @master @regression @e2e @web
+ * Tags: @master @regression @end-to-end @web
  */
 import { test, expect } from "../../fixtures/pageFixtures";
 import { Helper } from "../../utils/helper";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 
-test("End-to-end shopping flow @master @regression @e2e @web", async ({
-  page,
+test("End-to-end shopping flow @master @regression @end-to-end @web", async ({
   homePage,
   registerPage,
   accountPage,
@@ -22,7 +21,6 @@ test("End-to-end shopping flow @master @regression @e2e @web", async ({
   const quantity = "2";
 
   await test.step("1) Register a new customer", async () => {
-    await page.goto("http://localhost/opencart/upload/");
     await homePage.openRegister();
     await registerPage.register(user);
     expect(await registerPage.isAccountCreated()).toBeTruthy();

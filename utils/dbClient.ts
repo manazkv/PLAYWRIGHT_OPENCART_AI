@@ -3,7 +3,9 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-export async function executeQuery(sql: string, params?: unknown[]) {
+type QueryParam = string | number | boolean | Date | null;
+
+export async function executeQuery(sql: string, params?: QueryParam[]) {
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,

@@ -13,7 +13,11 @@ import { AdminCustomerDetailsPage } from "../pages/AdminCustomerDetailsPage";
 
 dotenv.config();
 
-const APP_URL = process.env.WEB_APP_URL ?? "http://localhost/opencart/upload/";
+const APP_URL = process.env.WEB_APP_URL;
+
+if (!APP_URL) {
+  throw new Error("WEB_APP_URL must be configured in .env");
+}
 
 type PageFixtures = {
   homePage: HomePage;
