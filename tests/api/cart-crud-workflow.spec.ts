@@ -7,8 +7,16 @@ import { buildApiUrl } from "../../utils/apiHelpers";
 dotenv.config();
 
 type ApiPayloadData = {
-  cartCreate: Record<string, unknown>;
-  cartUpdate: Record<string, unknown>;
+  cartCreate: CartPayload;
+  cartUpdate: CartPayload;
+};
+
+type CartPayload = {
+  date: string;
+  products: Array<{
+    productId: number;
+    quantity: number;
+  }>;
 };
 
 test.describe.serial("FakeStore Cart CRUD API Workflow", () => {
@@ -28,7 +36,7 @@ test.describe.serial("FakeStore Cart CRUD API Workflow", () => {
     const created = (await createResponse.json()) as {
       id: number;
       userId: number;
-      products: Array<{ productId: number; quantity: number }>;
+      products: CartPayload["products"];
     };
     expect(typeof created.id).toBe("number");
     expect(created.userId).toBe(USER_ID);
@@ -42,7 +50,7 @@ test.describe.serial("FakeStore Cart CRUD API Workflow", () => {
     expect(updateResponse.status()).toBe(200);
     const updated = (await updateResponse.json()) as {
       id: number;
-      products: Array<{ productId: number; quantity: number }>;
+      products: CartPayload["products"];
     };
     expect(updated.id).toBe(created.id);
     expect(updated.products).toEqual(updatePayload.products);
